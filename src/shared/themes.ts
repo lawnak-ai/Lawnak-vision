@@ -86,6 +86,29 @@ ${on} .meter>i{animation:lv-grow 1.4s var(--lv-ease) calc(var(--lv-base,0s) + va
 }
 
 /**
+ * Typography: balanced headlines, steady numbers, and editorial type for statement slides
+ * (a huge display headline, a statement line, giant numerals, an accent rule, a caption, a marker highlight).
+ * Arabic letters must join, so right-to-left slides drop the letter spacing.
+ */
+const TYPE_CSS = `
+.slide{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
+.slide :is(h1,h2,h3,.lead,.display,.statement){text-wrap:balance}
+.slide :is(p,li){text-wrap:pretty}
+.slide :is(.kpi .value,table.data td,[data-count]){font-variant-numeric:tabular-nums}
+.slide .display{font-family:var(--heading-font);font-size:120px;line-height:.98;font-weight:800;letter-spacing:-.035em;margin:0}
+.slide .statement{font-family:var(--heading-font);font-size:56px;line-height:1.15;font-weight:700;letter-spacing:-.015em;max-width:1000px;margin:0}
+.slide .mega{font-family:var(--heading-font);font-size:160px;line-height:.9;font-weight:800;letter-spacing:-.04em}
+.slide .rule{flex:none;width:72px;height:4px;border-radius:2px;background:var(--accent)}
+.slide .caption{font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.slide .hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--accent) 38%,transparent) 60%);padding-inline:.06em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.slide.rtl .display{line-height:1.3}
+.slide.rtl .statement{line-height:1.5}
+.slide.rtl .hl{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--accent) 38%,transparent) 52% 86%,transparent 86%)}
+.slide.rtl :is(.display,.statement,.mega,.kicker,.caption,.kpi .value){letter-spacing:0}
+`
+
+/**
  * Web-page building blocks: nav bar, buttons, chips, glass cards, browser window,
  * KPI tiles, bento grid, steps and tables, so slides can look like a modern site.
  */
@@ -267,6 +290,7 @@ export const BASE_CSS = `
   font-size:20px;font-weight:700;width:fit-content}
 .slide .spacer{flex:1}
 .slide .footer{position:absolute;inset-inline:88px;bottom:36px;font-size:18px;color:var(--muted);display:flex;justify-content:space-between}
+${TYPE_CSS}
 ${WEB_CSS}
 ${CHART_CSS}
 ${ELEMENT_CSS}
@@ -373,6 +397,46 @@ export const THEMES: Theme[] = [
     css: vars('light', {
       bg: '#ffffff', 'bg-solid': '#ffffff', fg: '#111111', muted: '#666666', accent: '#111111', 'accent-fg': '#ffffff',
       surface: '#f4f4f4', border: '#e2e2e2', font: SANS, 'heading-font': SANS
+    })
+  },
+  {
+    id: 'noir',
+    name: 'Noir',
+    swatch: ['#0b0a08', '#d4a85a'],
+    css: vars('dark', {
+      bg: 'radial-gradient(1000px 600px at 82% -12%,rgba(212,168,90,.18),transparent 60%),radial-gradient(700px 420px at -6% 112%,rgba(212,168,90,.08),transparent 60%),#0b0a08',
+      'bg-solid': '#100e0b', fg: '#f5efe2', muted: '#a89f8c', accent: '#d4a85a', 'accent-fg': '#0b0a08',
+      surface: 'rgba(255,240,210,.05)', border: 'rgba(255,240,210,.12)', font: SANS, 'heading-font': SERIF
+    })
+  },
+  {
+    id: 'neon',
+    name: 'Neon',
+    swatch: ['#07080b', '#c6ff3d'],
+    css: vars('dark', {
+      bg: 'radial-gradient(900px 520px at 86% -10%,rgba(198,255,61,.13),transparent 60%),radial-gradient(760px 440px at -6% 110%,rgba(61,214,255,.12),transparent 60%),#07080b',
+      'bg-solid': '#0b0c10', fg: '#f2f5ee', muted: '#98a093', accent: '#c6ff3d', 'accent-fg': '#07080b',
+      surface: 'rgba(255,255,255,.05)', border: 'rgba(255,255,255,.1)', font: SANS, 'heading-font': SANS
+    })
+  },
+  {
+    id: 'forest',
+    name: 'Forest',
+    swatch: ['#0c1d16', '#7fe0a8'],
+    css: vars('dark', {
+      bg: 'radial-gradient(900px 560px at 88% -10%,rgba(127,224,168,.14),transparent 60%),linear-gradient(160deg,#0c1d16,#11301f)',
+      'bg-solid': '#0f2519', fg: '#eef6f0', muted: '#a3bfb0', accent: '#7fe0a8', 'accent-fg': '#0c1d16',
+      surface: 'rgba(255,255,255,.06)', border: 'rgba(255,255,255,.12)', font: SANS, 'heading-font': SERIF
+    })
+  },
+  {
+    id: 'blush',
+    name: 'Blush',
+    swatch: ['#fff6f7', '#d6336c'],
+    css: vars('light', {
+      bg: 'radial-gradient(900px 520px at 90% -10%,rgba(214,51,108,.13),transparent 60%),radial-gradient(700px 420px at -6% 110%,rgba(255,160,90,.12),transparent 60%),#fff6f7',
+      'bg-solid': '#ffffff', fg: '#2a1220', muted: '#7a5a68', accent: '#d6336c', 'accent-fg': '#ffffff',
+      surface: '#ffffff', border: '#f1dbe2', font: SANS, 'heading-font': SANS
     })
   }
 ]

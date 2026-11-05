@@ -292,7 +292,7 @@ export async function buildDesignReview(
     ? `The automatic layout check found:\n${problems.join('\n')}`
     : 'The automatic layout check found no layout problems.'
   const look = vision
-    ? `Here is how your slides look in the app, with a picture of each. ${checks}\n\nLook at every picture like a demanding designer: text cut off, overflowing or overlapping; crowded or empty areas; poor contrast; a slide that is a plain bullet list or repeats its neighbour's layout; a weak title or closing slide.`
+    ? `Here is how your slides look in the app, with a picture of each. ${checks}\n\nLook at every picture like a demanding art director: text cut off, overflowing or overlapping; crowded or empty areas; poor contrast; no clear focal point or everything at a similar size; content not aligned to a shared edge; too many words; the accent color spread everywhere instead of marking the one thing that matters; a slide that is a plain bullet list, a grid of identical cards, or repeats its neighbour's layout; a slide that breaks the deck's look; a weak title or closing slide.`
     : `Your slides were rendered in the app. ${checks}`
   const text = `${look}
 

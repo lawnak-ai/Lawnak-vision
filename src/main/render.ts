@@ -15,7 +15,8 @@ export interface RenderedSlide {
 
 /**
  * Measures the rendered slide and lists layout problems a person would notice:
- * content running off the slide, clipped text, overlapping text, tiny text, an empty slide.
+ * content running off the slide, clipped text, overlapping text, tiny text, too many words,
+ * no text big enough to lead the eye, an empty slide.
  * Runs inside the hidden window.
  */
 const CHECK_JS = String.raw`(function(){
@@ -31,7 +32,8 @@ const CHECK_JS = String.raw`(function(){
   }
   function ownText(el){for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim())return true;return false}
   function outside(r,b){return r.left<b.left-4||r.right>b.right+4||r.top<b.top-4||r.bottom>b.bottom+4}
-  var texts=[],off=[],clipped=[],spill=[],tiny=[];
+  function ownWords(el){var n=0;for(var t=el.firstChild;t;t=t.nextSibling)if(t.nodeType===3)n+=t.textContent.split(/\s+/).filter(Boolean).length;return n}
+  var texts=[],off=[],clipped=[],spill=[],tiny=[],words=0,biggest=0;
   var all=s.querySelectorAll('*');
   for(var i=0;i<all.length;i++){
     var el=all[i];
@@ -47,6 +49,7 @@ const CHECK_JS = String.raw`(function(){
     if(!hasText)continue;
     texts.push({el:el,r:r});
     var fs=parseFloat(cs.fontSize);if(fs<14)tiny.push(label(el)+' '+Math.round(fs)+'px');
+    words+=ownWords(el);biggest=Math.max(biggest,fs);
     // Text cut off by a box that hides overflow, or spilling out of its card.
     for(var p=el.parentElement;p&&p!==s;p=p.parentElement){
       var ps=getComputedStyle(p);
@@ -75,6 +78,9 @@ const CHECK_JS = String.raw`(function(){
   if(spill.length)out.push('Text outside its card: '+spill.slice(0,3).join('; ')+'.');
   if(lap.length)out.push('Text overlaps: '+lap.join('; ')+'.');
   if(tiny.length)out.push('Text too small to read from the back of a room: '+tiny.slice(0,3).join('; ')+'.');
+  if(words>70)out.push('About '+words+' words of text: too many to take in at a glance. Keep the headline and a few short lines, and move the detail to the notes or another slide.');
+  if(texts.length&&biggest<40&&!s.querySelector('.chart,img,canvas,[class*="fx3-"],[class*="fxp-"]'))
+    out.push('Nothing stands out: the largest text is '+Math.round(biggest)+'px. Give the slide one focal point, such as a bigger headline or number.');
   if(!texts.length&&!s.querySelector('img,canvas,svg,.chart,[class*="fx3-"],[class*="fxp-"]'))out.push('The slide looks empty.');
   return out;
 })()`

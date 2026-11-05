@@ -170,6 +170,48 @@ const LAYOUTS: CatalogItem[] = [
 <p class="muted fade-up" style="--d:1.2s;font-size:24px">Sara Al-Harbi · Head of Operations, Nama</p>`
   },
   {
+    id: 'editorial-statement',
+    name: 'Editorial statement',
+    category: 'layouts',
+    use: 'One idea said boldly, magazine style: a huge start-aligned headline with a marker highlight, an accent rule and one line under it, with plenty of empty space. For an opening, a turning point or a calm breather between dense slides.',
+    html: `<span class="caption fade-in">Chapter one · The problem</span>
+<div class="spacer"></div>
+<h1 class="display reveal">Data everywhere.<br><span class="hl">Answers nowhere.</span></h1>
+<div class="rule fade-up" style="--d:.7s"></div>
+<p class="lead fade-up" style="--d:.8s;max-width:820px">Eight in ten managers still decide without the numbers they need.</p>`
+  },
+  {
+    id: 'numbers-editorial',
+    name: 'Three big numbers',
+    category: 'layouts',
+    use: 'Three headline numbers like a magazine spread: giant numerals over thin rules, one short caption each, no cards. Calmer and more premium than KPI tiles.',
+    html: `<span class="kicker fade-in">2026 in numbers</span>
+<h2 class="fade-up" style="max-width:900px">A year that proved the model</h2>
+<div class="spacer"></div>
+<div class="grid-3 stagger" style="flex:none;align-items:end">
+  <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--border);padding-top:24px"><span class="mega" style="font-size:120px" data-count>3.2x</span><p class="muted" style="font-size:22px">revenue growth in twelve months</p></div>
+  <div style="display:flex;flex-direction:column;gap:14px;border-top:2px solid var(--accent);padding-top:24px"><span class="mega accent" style="font-size:120px" data-count>94%</span><p class="muted" style="font-size:22px">of customers renewed</p></div>
+  <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--border);padding-top:24px"><span class="mega" style="font-size:120px" data-count>18</span><p class="muted" style="font-size:22px">new cities in three countries</p></div>
+</div>`
+  },
+  {
+    id: 'editorial-split',
+    name: 'Statement and numbered points',
+    category: 'layouts',
+    use: 'An argument in one slide without bullets: a strong statement on one side, three numbered points separated by thin rules on the other. For problems, reasons, principles or a plan.',
+    html: `<div class="split" style="grid-template-columns:1fr 1fr;gap:72px;align-items:stretch">
+  <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+    <span class="kicker fade-in">Why now</span>
+    <h2 class="statement blur-in">Three shifts make this the <span class="accent">right year</span> to move.</h2>
+  </div>
+  <div class="stagger" style="display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;gap:24px;padding:22px 0;border-bottom:1px solid var(--border)"><span class="accent" style="font-family:var(--heading-font);font-size:28px;font-weight:800">01</span><div><h3 style="font-size:28px">Costs fell 70%</h3><p class="muted" style="font-size:20px">Cloud and AI made it affordable for mid-size teams.</p></div></div>
+    <div style="display:flex;gap:24px;padding:22px 0;border-bottom:1px solid var(--border)"><span class="accent" style="font-family:var(--heading-font);font-size:28px;font-weight:800">02</span><div><h3 style="font-size:28px">Buyers expect it</h3><p class="muted" style="font-size:20px">Two in three customers now ask for live reporting.</p></div></div>
+    <div style="display:flex;gap:24px;padding:22px 0"><span class="accent" style="font-family:var(--heading-font);font-size:28px;font-weight:800">03</span><div><h3 style="font-size:28px">Rivals are slow</h3><p class="muted" style="font-size:20px">No local player offers it in Arabic yet.</p></div></div>
+  </div>
+</div>`
+  },
+  {
     id: 'section-divider',
     name: 'Section divider',
     category: 'layouts',

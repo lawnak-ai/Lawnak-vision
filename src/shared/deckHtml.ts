@@ -63,7 +63,9 @@ function sizeCss(deck: Deck): string {
   const pad = height > width ? '112px 56px 96px' : '64px 60px'
   return `.slide{width:${width}px;height:${height}px;padding:${pad}}
 .slide .footer{inset-inline:56px}
-.slide .lead{font-size:30px}`
+.slide .lead{font-size:30px}
+.slide .display{font-size:92px}
+.slide .mega{font-size:136px}`
 }
 
 function deckCss(deck: Deck): string {
